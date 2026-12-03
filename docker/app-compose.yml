@@ -1,0 +1,58 @@
+# Lightsail 한 대 배포용: MySQL + commerce-api(Spring) + ai-server(FastAPI)
+# 사용: 루트에서  cp docker/.env.example docker/.env  → 값 채우기
+#       docker compose -f docker/app-compose.yml --env-file docker/.env up -d --build
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: loopers
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PWD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Seoul
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  ai-server:
+    build: ../ai-server
+    restart: unless-stopped
+    environment:
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    expose:
+      - "8000"   # 외부에 열지 않음
+
+  commerce-api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on: [mysql, ai-server]
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prd
+      DATASOURCE_MYSQLJPA_MAIN_JDBCURL: jdbc:mysql://mysql:3306/loopers
+      DATASOURCE_MYSQLJPA_MAIN_USERNAME: ${MYSQL_USER}
+      DATASOURCE_MYSQLJPA_MAIN_PASSWORD: ${MYSQL_PWD}
+      # 첫 배포 때 테이블 생성용. 스키마 확정 후 none 으로
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${DDL_AUTO:-update}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+      COOKIE_SECURE: "true"
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      GUEST_SECRET: ${GUEST_SECRET}
+      STORAGE_TYPE: s3
+      S3_BUCKET: ${S3_BUCKET}
+      S3_REGION: ${S3_REGION:-ap-northeast-2}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      SAMPLE_IMAGE_BASE_URL: ${SAMPLE_IMAGE_BASE_URL}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      AI_BASE_URL: http://ai-server:8000
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN}
+
+volumes:
+  mysql-data:

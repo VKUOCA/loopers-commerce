@@ -1,0 +1,94 @@
+### 01 샘플 목록
+GET {{commerce-api}}/api/v1/samples
+
+### 01 샘플 상세
+GET {{commerce-api}}/api/v1/samples/paper-tube
+
+### 02 게스트 세션 (쿠키 자동 저장됨)
+POST {{commerce-api}}/api/v1/guest-sessions
+
+### 02 소재 분류
+GET {{commerce-api}}/api/v1/material-categories
+
+### 02 업로드 준비 → 응답 uploadUrl 로 파일 PUT (로컬: 아래 요청)
+POST {{commerce-api}}/api/v1/uploads
+Content-Type: application/json
+
+{ "fileName": "tube.png", "contentType": "image/png", "sizeBytes": 1024 }
+
+> {% client.global.set("assetId", response.body.result.assetId); client.global.set("uploadUrl", response.body.result.uploadUrl); %}
+
+### 02 (로컬 저장소) 파일 올리기
+PUT {{uploadUrl}}
+Content-Type: image/png
+
+< ./sample.png
+
+### 02 업로드 완료 확인
+POST {{commerce-api}}/api/v1/uploads/{{assetId}}/complete
+
+### 02 소재 등록
+POST {{commerce-api}}/api/v1/materials
+Content-Type: application/json
+
+{
+  "imageAssetIds": ["{{assetId}}"],
+  "description": "원단을 감을 때 사용하던 종이관입니다.",
+  "name": "종이관",
+  "previousUse": "원단을 감는 용도",
+  "materialTypes": ["종이·판지"],
+  "shapes": ["원통·관형"],
+  "features": ["단단함", "속이 비어 있음"],
+  "intendedActivity": "유아 놀이",
+  "constraints": "절단면 확인 필요"
+}
+
+> {% client.global.set("materialId", response.body.result.materialId); %}
+
+### 04 탐색 생성 (외부 AI 동의 필수)
+POST {{commerce-api}}/api/v1/materials/{{materialId}}/explorations
+Content-Type: application/json
+Idempotency-Key: {{$uuid}}
+
+{ "externalAiConsent": true, "additionalPrompt": "20명이 함께 참여할 수 있는 놀이" }
+
+> {% client.global.set("explorationId", response.body.result.explorationId); %}
+
+### 04 탐색 결과
+GET {{commerce-api}}/api/v1/explorations/{{explorationId}}
+
+### 04 장면 하나 다시 만들기
+POST {{commerce-api}}/api/v1/explorations/{{explorationId}}/scenes/TRANSFORM/regenerate
+Content-Type: application/json
+
+{ "additionalPrompt": "자르지 않고 배열하기" }
+
+### 05 회원가입 (가입 즉시 로그인 + 게스트 데이터 이전)
+POST {{commerce-api}}/api/v1/auth/signup
+Content-Type: application/json
+
+{ "email": "contact@example-company.co.kr", "companyName": "OO제조", "password": "password123", "passwordConfirm": "password123" }
+
+### 05 로그인
+POST {{commerce-api}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "contact@example-company.co.kr", "password": "password123" }
+
+### 05 내 정보
+GET {{commerce-api}}/api/v1/auth/me
+
+### 05 결과 저장
+POST {{commerce-api}}/api/v1/explorations/{{explorationId}}/save
+
+### 06 내 소재 목록
+GET {{commerce-api}}/api/v1/me/materials?sort=latest&page=0&size=20
+
+### 06 소재별 탐색 기록
+GET {{commerce-api}}/api/v1/me/materials/{{materialId}}/explorations
+
+### 06 선택 삭제
+POST {{commerce-api}}/api/v1/me/explorations/bulk-delete
+Content-Type: application/json
+
+{ "explorationIds": [{{explorationId}}] }

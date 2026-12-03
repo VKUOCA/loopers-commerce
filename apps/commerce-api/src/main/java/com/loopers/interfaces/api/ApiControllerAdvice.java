@@ -5,9 +5,14 @@ import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.loopers.support.error.CoreException;
 import com.loopers.support.error.ErrorType;
+import com.loopers.support.error.ValidationErrorType;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -16,6 +21,8 @@ import org.springframework.web.server.ServerWebInputException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -25,8 +32,37 @@ import java.util.stream.Collectors;
 public class ApiControllerAdvice {
     @ExceptionHandler
     public ResponseEntity<ApiResponse<?>> handle(CoreException e) {
-        log.warn("CoreException : {}", e.getCustomMessage() != null ? e.getCustomMessage() : e.getMessage(), e);
-        return failureResponse(e.getErrorType(), e.getCustomMessage());
+        if (e.getErrorType().getStatus().is5xxServerError()) {
+            log.warn("CoreException : {}", e.getMessage(), e);
+        } else {
+            log.info("CoreException : [{}] {}", e.getErrorType().getCode(), e.getMessage());
+        }
+        return failureResponse(e.getErrorType(), e.getCustomMessage(), e.getData());
+    }
+
+    @ExceptionHandler
+    public ResponseEntity<ApiResponse<?>> handleValidation(MethodArgumentNotValidException e) {
+        ErrorType errorType = ErrorType.BAD_REQUEST;
+        Object target = e.getBindingResult().getTarget();
+        if (target != null && target.getClass().isAnnotationPresent(ValidationErrorType.class)) {
+            errorType = target.getClass().getAnnotation(ValidationErrorType.class).value();
+        }
+        Map<String, String> fieldErrors = new LinkedHashMap<>();
+        for (FieldError fe : e.getBindingResult().getFieldErrors()) {
+            fieldErrors.putIfAbsent(fe.getField(), fe.getDefaultMessage() != null ? fe.getDefaultMessage() : "입력값을 확인해 주세요.");
+        }
+        return failureResponse(errorType, null, Map.of("fieldErrors", fieldErrors));
+    }
+
+    @ExceptionHandler
+    public ResponseEntity<ApiResponse<?>> handleBadRequest(MissingRequestHeaderException e) {
+        return failureResponse(ErrorType.BAD_REQUEST, String.format("필수 헤더 '%s'가 누락되었습니다.", e.getHeaderName()));
+    }
+
+    @ExceptionHandler
+    public ResponseEntity<ApiResponse<?>> handleMethod(HttpRequestMethodNotSupportedException e) {
+        return ResponseEntity.status(e.getStatusCode())
+            .body(ApiResponse.fail("METHOD_NOT_ALLOWED", "지원하지 않는 메서드입니다."));
     }
 
     @ExceptionHandler
@@ -120,7 +156,11 @@ public class ApiControllerAdvice {
     }
 
     private ResponseEntity<ApiResponse<?>> failureResponse(ErrorType errorType, String errorMessage) {
+        return failureResponse(errorType, errorMessage, null);
+    }
+
+    private ResponseEntity<ApiResponse<?>> failureResponse(ErrorType errorType, String errorMessage, Object data) {
         return ResponseEntity.status(errorType.getStatus())
-            .body(ApiResponse.fail(errorType.getCode(), errorMessage != null ? errorMessage : errorType.getMessage()));
+            .body(ApiResponse.fail(errorType.getCode(), errorMessage != null ? errorMessage : errorType.getMessage(), data));
     }
 }

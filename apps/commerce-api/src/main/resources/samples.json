@@ -1,0 +1,202 @@
+[
+  {
+    "sampleId": "paper-tube",
+    "name": "종이관",
+    "category": "종이·판지",
+    "thumbnail": "paper-tube/thumbnail.png",
+    "material": {
+      "name": "종이관",
+      "materialTypes": ["종이·판지"],
+      "shapes": ["원통·관형"],
+      "features": ["단단함", "속이 비어 있음"]
+    },
+    "scenes": [
+      {
+        "sceneType": "EXPLORE",
+        "title": "관으로 소리 주고받기",
+        "description": "관 한쪽에 입을 대고 말하면 반대편 친구 귀에 소리가 모여요. 관의 길이와 굵기를 바꿔 가며 소리가 어떻게 달라지는지 들어 봐요.",
+        "usageTransition": {"from": "원단을 감던 심", "to": "소리를 전달하는 통로"},
+        "appliedFeatures": ["속이 빈 원통 구조", "형태가 쉽게 찌그러지지 않는 단단함"],
+        "combinedMaterials": ["색 테이프"],
+        "playExtensions": ["관 두 개를 이어 더 멀리 보내기", "관 속에 작은 공 굴려 소리 비교하기"],
+        "preUseChecks": ["절단면 거스러미 정리", "관 내부 먼지·이물질 확인"],
+        "image": "paper-tube/explore.png",
+        "imageCaption": "종이관에 대고 소리를 주고받는 아이들"
+      },
+      {
+        "sceneType": "TRANSFORM",
+        "title": "높이 다른 탑 세우기",
+        "description": "길이가 다른 종이관을 세우고 눕히며 탑을 쌓아요. 어느 방향으로 놓아야 덜 흔들리는지 직접 해 보며 균형을 찾아요.",
+        "usageTransition": {"from": "포장재 심", "to": "균형을 실험하는 블록"},
+        "appliedFeatures": ["세우면 버티는 단단함", "원통이라 굴러가는 성질"],
+        "combinedMaterials": ["골판지 판"],
+        "playExtensions": ["관 사이에 판을 끼워 층 만들기", "가장 높은 탑 높이 재 보기"],
+        "preUseChecks": ["무너질 때 다치지 않도록 높이 제한 정하기"],
+        "image": "paper-tube/transform.png",
+        "imageCaption": "종이관으로 탑을 쌓는 모습"
+      },
+      {
+        "sceneType": "COMBINE",
+        "title": "종이관 구슬 길 만들기",
+        "description": "종이관을 반으로 갈라 벽에 이어 붙이면 구슬이 굴러가는 길이 돼요. 기울기를 바꾸며 구슬이 끝까지 가는 길을 함께 설계해요.",
+        "usageTransition": {"from": "원단 심", "to": "구슬이 지나는 레일"},
+        "appliedFeatures": ["속이 빈 구조", "자르면 반원 홈이 생기는 형태"],
+        "combinedMaterials": ["마스킹 테이프", "구슬"],
+        "playExtensions": ["갈림길 만들어 도착점 고르기", "구슬 대신 작은 공·병뚜껑 굴려 보기"],
+        "preUseChecks": ["작은 구슬은 삼킴 위험이 있어 연령 확인", "자른 면 마감 처리"],
+        "image": "paper-tube/combine.png",
+        "imageCaption": "벽에 이어 붙인 종이관 구슬 길"
+      }
+    ]
+  },
+  {
+    "sampleId": "zipper-scraps",
+    "name": "지퍼 자투리",
+    "category": "섬유·원단",
+    "thumbnail": "zipper-scraps/thumbnail.png",
+    "material": {
+      "name": "지퍼 자투리",
+      "materialTypes": ["섬유·원단", "금속"],
+      "shapes": ["실·끈형"],
+      "features": ["잘 휘어짐", "서로 끼울 수 있음", "표면에 요철이 있음"]
+    },
+    "scenes": [
+      {
+        "sceneType": "EXPLORE",
+        "title": "지퍼 소리 듣고 만져 보기",
+        "description": "지퍼를 천천히, 빠르게 올리고 내리며 소리와 손끝 느낌을 비교해요. 이빨 모양이 다른 지퍼끼리 차이도 찾아봐요.",
+        "usageTransition": {"from": "의류 생산 후 남은 자투리", "to": "소리와 촉감을 탐색하는 재료"},
+        "appliedFeatures": ["올리고 내릴 때 나는 소리", "울퉁불퉁한 이빨 표면"],
+        "combinedMaterials": [],
+        "playExtensions": ["눈 감고 촉감만으로 지퍼 구분하기"],
+        "preUseChecks": ["금속 끝부분 날카로움 확인", "손가락 끼임 주의"],
+        "image": "zipper-scraps/explore.png",
+        "imageCaption": "지퍼를 여닫으며 소리를 듣는 모습"
+      },
+      {
+        "sceneType": "TRANSFORM",
+        "title": "지퍼 애벌레 만들기",
+        "description": "지퍼를 반쯤 열면 몸통이 접혔다 펴지는 애벌레가 돼요. 열고 닫는 정도에 따라 움직임이 어떻게 바뀌는지 놀이로 표현해요.",
+        "usageTransition": {"from": "지퍼 자투리", "to": "움직이는 생물 표현 도구"},
+        "appliedFeatures": ["잘 휘어지는 테이프", "열고 닫으며 바뀌는 모양"],
+        "combinedMaterials": ["단추", "펠트 조각"],
+        "playExtensions": ["애벌레가 나비가 되는 이야기 만들기"],
+        "preUseChecks": ["작은 단추 사용 시 연령 확인"],
+        "image": "zipper-scraps/transform.png",
+        "imageCaption": "지퍼로 만든 애벌레"
+      },
+      {
+        "sceneType": "COMBINE",
+        "title": "지퍼로 잇는 우리 반 지도",
+        "description": "각자 꾸민 천 조각을 지퍼로 이어 붙여 커다란 지도를 만들어요. 붙였다 뗐다 하며 지도를 계속 바꿀 수 있어요.",
+        "usageTransition": {"from": "지퍼 자투리", "to": "조각을 잇는 연결 장치"},
+        "appliedFeatures": ["서로 끼워 잠글 수 있음", "천에 꿰매기 쉬운 테이프"],
+        "combinedMaterials": ["천 조각", "실"],
+        "playExtensions": ["계절마다 지도 조각 바꿔 달기"],
+        "preUseChecks": ["바느질 도구는 교사가 관리"],
+        "image": "zipper-scraps/combine.png",
+        "imageCaption": "지퍼로 이어 붙인 천 지도"
+      }
+    ]
+  },
+  {
+    "sampleId": "plastic-caps",
+    "name": "플라스틱 병뚜껑",
+    "category": "플라스틱",
+    "thumbnail": "plastic-caps/thumbnail.png",
+    "material": {
+      "name": "플라스틱 병뚜껑",
+      "materialTypes": ["플라스틱"],
+      "shapes": ["조각형"],
+      "features": ["단단함", "가벼움", "쌓을 수 있음"]
+    },
+    "scenes": [
+      {
+        "sceneType": "EXPLORE",
+        "title": "색깔별로 모으고 나눠 보기",
+        "description": "여러 색 병뚜껑을 쏟아 놓고 마음대로 나눠 봐요. 색, 크기, 무늬 등 아이들이 정한 기준으로 다시 모아 보며 서로 설명해요.",
+        "usageTransition": {"from": "음료 병뚜껑", "to": "분류 놀이 재료"},
+        "appliedFeatures": ["다양한 색", "손에 쥐기 좋은 크기"],
+        "combinedMaterials": ["달걀판"],
+        "playExtensions": ["모은 개수로 막대그래프 만들기"],
+        "preUseChecks": ["세척·건조 상태 확인", "작은 크기라 삼킴 위험 연령 확인"],
+        "image": "plastic-caps/explore.png",
+        "imageCaption": "색깔별로 나눈 병뚜껑"
+      },
+      {
+        "sceneType": "TRANSFORM",
+        "title": "병뚜껑 바퀴 자동차",
+        "description": "병뚜껑에 구멍을 내고 막대를 끼우면 굴러가는 바퀴가 돼요. 바퀴 크기를 바꿔 가며 어느 차가 더 멀리 가는지 겨뤄요.",
+        "usageTransition": {"from": "병뚜껑", "to": "자동차 바퀴"},
+        "appliedFeatures": ["둥근 형태", "가벼우면서 단단함"],
+        "combinedMaterials": ["나무 꼬치", "우유갑"],
+        "playExtensions": ["경사로 높이 바꿔 달리기"],
+        "preUseChecks": ["구멍 뚫기는 교사가 진행", "꼬치 끝 뭉툭하게 처리"],
+        "image": "plastic-caps/transform.png",
+        "imageCaption": "병뚜껑 바퀴를 단 자동차"
+      },
+      {
+        "sceneType": "COMBINE",
+        "title": "병뚜껑 모자이크 벽",
+        "description": "판 위에 병뚜껑을 하나씩 붙여 함께 큰 그림을 만들어요. 가까이서 볼 때와 멀리서 볼 때 그림이 어떻게 다르게 보이는지 이야기해요.",
+        "usageTransition": {"from": "버려지는 병뚜껑", "to": "모자이크 조각"},
+        "appliedFeatures": ["색이 선명함", "모양이 일정해 배열하기 쉬움"],
+        "combinedMaterials": ["골판지 판", "양면테이프"],
+        "playExtensions": ["반 친구 얼굴 모자이크로 꾸미기"],
+        "preUseChecks": ["접착제 사용 시 환기"],
+        "image": "plastic-caps/combine.png",
+        "imageCaption": "병뚜껑으로 만든 모자이크 벽"
+      }
+    ]
+  },
+  {
+    "sampleId": "packaging-cushion",
+    "name": "포장 완충재",
+    "category": "스펀지·폼",
+    "thumbnail": "packaging-cushion/thumbnail.png",
+    "material": {
+      "name": "포장 완충재",
+      "materialTypes": ["스펀지·폼"],
+      "shapes": ["블록형"],
+      "features": ["부드러움", "가벼움", "쌓을 수 있음"]
+    },
+    "scenes": [
+      {
+        "sceneType": "EXPLORE",
+        "title": "눌렀다 놓으며 느끼기",
+        "description": "완충재를 손으로 누르고 발로 밟아 보며 얼마나 들어가고 다시 돌아오는지 느껴요. 무거운 물건을 올렸을 때도 관찰해요.",
+        "usageTransition": {"from": "택배 완충재", "to": "탄성을 탐색하는 재료"},
+        "appliedFeatures": ["눌렀다 돌아오는 부드러움", "가벼운 무게"],
+        "combinedMaterials": [],
+        "playExtensions": ["무게별로 눌리는 깊이 비교하기"],
+        "preUseChecks": ["부스러기가 떨어지는지 확인", "입에 넣지 않도록 지도"],
+        "image": "packaging-cushion/explore.png",
+        "imageCaption": "완충재를 눌러 보는 손"
+      },
+      {
+        "sceneType": "TRANSFORM",
+        "title": "푹신한 징검다리 건너기",
+        "description": "완충재를 바닥에 띄엄띄엄 놓아 징검다리를 만들어요. 간격을 넓히거나 좁히며 몸의 균형을 잡아 건너요.",
+        "usageTransition": {"from": "포장 완충재", "to": "몸 놀이 발판"},
+        "appliedFeatures": ["밟아도 충격을 줄여 주는 성질", "블록 형태"],
+        "combinedMaterials": ["미끄럼 방지 매트"],
+        "playExtensions": ["징검다리 모양을 아이들이 직접 설계하기"],
+        "preUseChecks": ["바닥에서 미끄러지지 않는지 확인"],
+        "image": "packaging-cushion/transform.png",
+        "imageCaption": "완충재 징검다리를 건너는 아이"
+      },
+      {
+        "sceneType": "COMBINE",
+        "title": "완충재 성 쌓기",
+        "description": "가벼운 완충재를 여러 개 쌓아 우리만의 성을 지어요. 무너져도 다치지 않아 마음껏 쌓고 허물 수 있어요.",
+        "usageTransition": {"from": "완충재", "to": "부드러운 건축 블록"},
+        "appliedFeatures": ["가벼워서 높이 쌓기 쉬움", "부딪혀도 아프지 않음"],
+        "combinedMaterials": ["큰 상자", "천"],
+        "playExtensions": ["성 안에 들어가 이야기 놀이하기"],
+        "preUseChecks": ["쌓은 높이가 아이 키를 넘지 않게 하기"],
+        "image": "packaging-cushion/combine.png",
+        "imageCaption": "완충재로 쌓은 성"
+      }
+    ]
+  }
+]

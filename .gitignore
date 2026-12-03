@@ -38,3 +38,9 @@ out/
 
 ### Kotlin ###
 .kotlin
+
+### zaone ###
+storage/
+docker/.env
+**/__pycache__/
+.pytest_cache/
