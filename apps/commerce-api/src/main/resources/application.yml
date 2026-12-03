@@ -1,5 +1,6 @@
 server:
   shutdown: graceful
+  forward-headers-strategy: framework
   tomcat:
     threads:
       max: 200 # 최대 워커 스레드 수 (default : 200)
@@ -9,6 +10,15 @@ server:
     accept-count: 100 # 대기 큐 크기 (default : 100)
     keep-alive-timeout: 60s # 60s
   max-http-request-header-size: 8KB
+  servlet:
+    session:
+      timeout: 7d
+      cookie:
+        name: auth_session   # 기업 로그인 세션 쿠키 (명세 502)
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:true}
+        max-age: 7d
 
 spring:
   main:
@@ -17,6 +27,9 @@ spring:
     name: commerce-api
   profiles:
     active: local
+  servlet:
+    multipart:
+      enabled: false
   config:
     import:
       - jpa.yml
@@ -28,11 +41,45 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 
+zaone:
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:https://kakaozaone.site,https://www.kakaozaone.site}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8080}
+  cookie-secure: ${COOKIE_SECURE:true}
+  guest:
+    secret: ${GUEST_SECRET:change-me-guest-secret-change-me-32bytes}
+    ttl-days: 7
+  storage:
+    type: ${STORAGE_TYPE:s3}          # s3 | local
+    local-dir: ${STORAGE_LOCAL_DIR:./storage}
+    s3-bucket: ${S3_BUCKET:}
+    s3-region: ${S3_REGION:ap-northeast-2}
+  sample:
+    image-base-url: ${SAMPLE_IMAGE_BASE_URL:https://kakaozaone.site/samples}
+  ai:
+    enabled: ${AI_ENABLED:true}       # false 면 생성 API 가 503 AI_DISABLED
+    base-url: ${AI_BASE_URL:http://localhost:8000}
+    internal-token: ${AI_INTERNAL_TOKEN:change-me-internal-token}
+    connect-timeout-seconds: 5
+    read-timeout-seconds: ${AI_READ_TIMEOUT_SECONDS:180}
+    rate-limit-per-hour: ${AI_RATE_LIMIT_PER_HOUR:20}
+
 ---
 spring:
   config:
     activate:
       on-profile: local, test
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+zaone:
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost:8081}
+  cookie-secure: false
+  storage:
+    type: ${STORAGE_TYPE:local}
 
 ---
 spring:
